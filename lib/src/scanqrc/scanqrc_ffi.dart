@@ -104,7 +104,7 @@ class ScanqrcEngine {
   bool _started = false;
   int _nextId = 0;
 
-  /// Probe `libsimple` / `libboofcvc` and spawn a worker isolate for each hit.
+  /// Probe `simple` / `boofcvc` and spawn a worker isolate for each hit.
   Future<void> start() async {
     if (_started) {
       return;
@@ -309,7 +309,7 @@ String? _libFileName(String name) {
       return 'lib$name.so';
     case TargetPlatform.iOS:
     case TargetPlatform.macOS:
-      return 'lib$name.dylib';
+      return '$name.framework/$name';
     default:
       return null;
   }
